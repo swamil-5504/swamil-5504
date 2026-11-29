@@ -98,7 +98,6 @@ flowchart LR
 **Where I'm strongest:** backend services (Java/Spring Boot, Go, Python/FastAPI), data-heavy query paths (ClickHouse, GraphQL), low-level systems work (storage, sockets, protocols), and financial-systems integration (FIX).
 
 ---
-
 ## 📊 GitHub stats
 
 <p align="center">
@@ -111,10 +110,10 @@ flowchart LR
 </p>
 
 <p align="center">
-  <img alt="GitHub trophies" src="https://github-profile-trophy.vercel.app/?username=swamil-5504&theme=matrix&no-frame=true&row=1&column=7&margin-w=10" />
+  <a href="https://github.com/swamil-5504">
+    <img alt="Contribution calendar" src="https://ghchart.rshah.org/c6f432/swamil-5504" width="100%" />
+  </a>
 </p>
-
-<img alt="Contribution activity graph" src="https://github-readme-activity-graph.vercel.app/graph?username=swamil-5504&bg_color=121413&color=e9ece8&line=c6f432&point=ffffff&area=true&hide_border=true" width="100%" />
 
 ---
 
