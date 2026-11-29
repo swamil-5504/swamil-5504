@@ -98,6 +98,7 @@ flowchart LR
 **Where I'm strongest:** backend services (Java/Spring Boot, Go, Python/FastAPI), data-heavy query paths (ClickHouse, GraphQL), low-level systems work (storage, sockets, protocols), and financial-systems integration (FIX).
 
 ---
+
 ## 📊 GitHub stats
 
 <p align="center">
@@ -109,10 +110,16 @@ flowchart LR
   <img alt="GitHub streak stats" src="https://streak-stats.demolab.com?user=swamil-5504&hide_border=true&background=121413&ring=c6f432&fire=c6f432&currStreakLabel=c6f432&sideLabels=e9ece8&currStreakNum=e9ece8&sideNums=e9ece8&dates=98a09a" />
 </p>
 
+---
+
+## 🐍 Contributions
+
 <p align="center">
-  <a href="https://github.com/swamil-5504">
-    <img alt="Contribution calendar" src="https://ghchart.rshah.org/c6f432/swamil-5504" width="100%" />
-  </a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/swamil-5504/swamil-5504/output/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/swamil-5504/swamil-5504/output/github-snake.svg" />
+    <img alt="Contribution snake animation" src="https://raw.githubusercontent.com/swamil-5504/swamil-5504/output/github-snake-dark.svg" />
+  </picture>
 </p>
 
 ---
