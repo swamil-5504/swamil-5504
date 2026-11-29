@@ -112,14 +112,13 @@ flowchart LR
 
 ---
 
-## 🐍 Contributions
+## 📈 BLACKBOX live activity
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/swamil-5504/swamil-5504/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/swamil-5504/swamil-5504/output/github-snake.svg" />
-    <img alt="Contribution snake animation" src="https://raw.githubusercontent.com/swamil-5504/swamil-5504/output/github-snake-dark.svg" />
-  </picture>
+  <img alt="Last commit" src="https://img.shields.io/github/last-commit/swamil-5504/BLACKBOX?label=LAST%20COMMIT&style=flat-square&color=c6f432&labelColor=121413" />
+  <img alt="Commit activity" src="https://img.shields.io/github/commit-activity/m/swamil-5504/BLACKBOX?label=COMMITS%20%2F%20MONTH&style=flat-square&color=c6f432&labelColor=121413" />
+  <img alt="Top language" src="https://img.shields.io/github/languages/top/swamil-5504/BLACKBOX?label=LANGUAGE&style=flat-square&color=c6f432&labelColor=121413" />
+  <img alt="Repo size" src="https://img.shields.io/github/repo-size/swamil-5504/BLACKBOX?label=REPO%20SIZE&style=flat-square&color=c6f432&labelColor=121413" />
 </p>
 
 ---
