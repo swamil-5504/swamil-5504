@@ -21,7 +21,8 @@ I'm a backend engineer who likes understanding systems from the inside out. I bu
 
 ## ⚡ Currently
 
-- 🔨 Building **[BLACKBOX](https://github.com/swamil-5504/BLACKBOX)**, a Kafka-inspired message broker in plain Java. Next up: heartbeats, reconnection, metadata sync, then replication.
+- ✅ Shipped **[BLACKBOX](https://github.com/swamil-5504/BLACKBOX)**, a Kafka-inspired, **replicated** message broker in plain Java: segmented logs, leader/follower replication with ISR and high watermark, automatic leader election and failover, idempotent producers, consumer groups, and a React console
+- 🧭 Next on BLACKBOX: a Raft-based controller, partition reassignment and TLS
 - 🎓 Pursuing my Master's at the **University of Siegen**
 - 📚 Going deeper into distributed systems, storage engines and computer vision
 
@@ -35,39 +36,75 @@ I'm a backend engineer who likes understanding systems from the inside out. I bu
   </a>
 </p>
 
-**[BLACKBOX](https://github.com/swamil-5504/BLACKBOX)** is a Kafka-inspired message broker built from scratch in Java, using only Java NIO and TCP sockets (no messaging framework). It started as a single-node log and has grown into a multi-broker system.
+**[BLACKBOX](https://github.com/swamil-5504/BLACKBOX)** is a Kafka-inspired, replicated message broker built from scratch in Java 25: no messaging framework, just Java NIO, TCP sockets and JSON. It started as a single append-only log and is now a fault-tolerant three-broker cluster that keeps accepting and serving data when a broker dies, with a web console to watch it happen.
 
-**What it does today**
+<p align="center">
+  <a href="https://github.com/swamil-5504/BLACKBOX">
+    <img alt="BLACKBOX web console showing a healthy three-broker cluster under load" src="https://raw.githubusercontent.com/swamil-5504/Blackbox/master/docs/screenshots/overview-dark.png" width="100%" />
+  </a>
+</p>
 
-- **Storage:** append-only binary partition logs on `FileChannel`, with offset recovery and topic discovery on restart
-- **Messaging:** topics with configurable partitions, a round-robin producer, and offset-based consumers
-- **Consumer groups:** membership, topic subscriptions, round-robin partition assignment, and **automatic rebalancing** when consumers join or leave
-- **Safety:** assignment-aware fetching, so a consumer can only read partitions it owns, plus validated, persistent per-group committed offsets (at-least-once consumption)
-- **Protocol:** newline-delimited JSON over TCP, with a thread per client
-- **Multi-broker networking:** shared cluster config, separate client and internal ports, a validated handshake (broker ID and cluster name), startup retries, persistent peer connections and PING/PONG
+**What it does**
 
-**Honest status:** the networking foundation is in place; metadata sync, replication, leader election and failover are the next steps.
+- **Storage engine:** segmented append-only logs with sparse offset indexes, a CRC32C checksum on every record, recovery that truncates torn writes after a crash, and time- and size-based retention
+- **Replication:** every partition has a leader and followers; followers long-poll the leader, the leader tracks the **in-sync replica set (ISR)** and a **high watermark**, and consumers only ever see committed records
+- **Durability levels:** `acks=0`, `acks=1` or `acks=all` with `min.insync.replicas`; an `acks=all` write is acknowledged only once every in-sync replica has it
+- **Failover:** a majority-gated controller detects dead brokers through heartbeats, elects a new leader from the ISR and bumps the **leader epoch**; a returning broker truncates divergent records and catches up before rejoining
+- **Producers:** key-hash (murmur2) or round-robin partitioning, forwarding to the leader, and **idempotent retries** via producer IDs and sequence numbers, so retries never duplicate data
+- **Consumer groups:** membership, heartbeats and session timeouts, automatic rebalancing, assignment-aware fetching and persisted offsets (at-least-once)
+- **Operations:** a JSON management API and a **React console** on every broker (cluster health, live throughput, partition replicas and lag, topics, message browser, consumer groups, event log) that fails over to another broker by itself
+- **Tested for real:** JUnit integration tests start real three-broker clusters in-process and kill leaders to prove nothing committed is lost
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#121413','primaryTextColor':'#e9ece8','primaryBorderColor':'#c6f432','lineColor':'#c6f432','secondaryColor':'#1d201e','tertiaryColor':'#1d201e','clusterBkg':'#1d201e','clusterBorder':'#c6f432','fontFamily':'monospace'}}}%%
 flowchart LR
-    P[Producers] -->|JSON over TCP| B1
-    CG[Consumer Groups] -->|JSON over TCP| B1
+    P[Producers] -->|"PUBLISH acks=all"| L1
+    CG[Consumer groups] -->|"FETCH committed only"| L1
+    UI[React console] -->|HTTP JSON| B3
 
-    subgraph Cluster["Cluster: blackbox-local"]
-        direction LR
-        B1[Broker 1] <-->|"internal port<br/>handshake + PING/PONG"| B2[Broker 2]
-        B2 <--> B3[Broker 3]
-        B1 <--> B3
-    end
-
-    subgraph Broker["Inside a broker"]
+    subgraph Cluster["3-broker cluster"]
         direction TB
-        TM[Topic Manager] --> L[("Partition logs<br/>append-only")]
-        GM[Group Manager] --> PA[Assignment and rebalancing]
-        OM[Offset Manager] --> O[("Committed offsets<br/>JSON")]
+        B1["broker-1<br/>controller"]
+        L1["orders-0<br/>leader · epoch 3"]
+        B2["broker-2"]
+        F2["orders-0<br/>follower"]
+        B3["broker-3"]
+        F3["orders-0<br/>follower"]
+        B1 --- L1
+        B2 --- F2
+        B3 --- F3
+        F2 -->|REPLICA_FETCH| L1
+        F3 -->|REPLICA_FETCH| L1
+        B1 -.->|"heartbeats · metadata · leader election"| B2
+        B1 -.-> B3
     end
 
-    B1 -.-> Broker
+    subgraph Disk["Inside each replica"]
+        direction TB
+        S[("segments + offset index<br/>CRC32C records")]
+        HW["high watermark = min ISR log end"]
+    end
+    L1 -.-> Disk
+```
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#121413','primaryTextColor':'#e9ece8','primaryBorderColor':'#c6f432','lineColor':'#c6f432','actorBkg':'#121413','actorTextColor':'#e9ece8','actorBorder':'#c6f432','signalColor':'#c6f432','signalTextColor':'#e9ece8','noteBkgColor':'#1d201e','noteTextColor':'#e9ece8','noteBorderColor':'#c6f432','fontFamily':'monospace'}}}%%
+sequenceDiagram
+    participant C as Producer
+    participant L as Leader
+    participant F as Followers (ISR)
+    participant K as Controller
+    C->>L: PUBLISH acks=all
+    L->>L: append at offset n, epoch e
+    F->>L: REPLICA_FETCH (pull)
+    L-->>F: record n
+    F->>L: next fetch acknowledges n
+    L->>L: high watermark passes n
+    L-->>C: OK offset n
+    Note over L: leader dies
+    K->>K: heartbeats time out, elect a new leader from the ISR, epoch e+1
+    K-->>F: UPDATE_METADATA
+    C->>F: retry on new leader (idempotent, no duplicates)
 ```
 
 ---
