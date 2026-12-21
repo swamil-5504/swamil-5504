@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-Computer Science Engineer · Software Developer · Master's student at the University of Siegen
+Computer Science Engineer · Software Developer · M.Sc. student at the University of Siegen
 </p>
 
 <p align="center">
@@ -22,8 +22,9 @@ I'm a backend engineer who likes understanding systems from the inside out. I bu
 ## ⚡ Currently
 
 - ✅ Shipped **[BLACKBOX](https://github.com/swamil-5504/BLACKBOX)**, a Kafka-inspired, **replicated** message broker in plain Java: segmented logs, leader/follower replication with ISR and high watermark, automatic leader election and failover, idempotent producers, consumer groups, and a React console
+- 🚌 Contributing to **[OpenTripPlanner](https://github.com/opentripplanner/OpenTripPlanner)**: GTFS-Realtime and GBFS v3 fixes merged upstream
 - 🧭 Next on BLACKBOX: a Raft-based controller, partition reassignment and TLS
-- 🎓 Pursuing my Master's at the **University of Siegen**
+- 🎓 M.Sc. Informatik (Complex and Intelligent Software Systems) at the **University of Siegen**
 - 📚 Going deeper into distributed systems, storage engines and computer vision
 
 ---
@@ -32,7 +33,7 @@ I'm a backend engineer who likes understanding systems from the inside out. I bu
 
 <p align="center">
   <a href="https://github.com/swamil-5504/BLACKBOX">
-    <img alt="BLACKBOX repository card" src="https://github-readme-stats.vercel.app/api/pin/?username=swamil-5504&repo=BLACKBOX&show_owner=false&hide_border=true&bg_color=121413&title_color=c6f432&icon_color=c6f432&text_color=e9ece8" />
+    <img alt="BLACKBOX repository card" src="./profile/pin-blackbox.svg" />
   </a>
 </p>
 
@@ -109,6 +110,19 @@ sequenceDiagram
 
 ---
 
+## 🌍 Open source
+
+**[OpenTripPlanner](https://github.com/opentripplanner/OpenTripPlanner)**, the open-source multimodal trip planner used by transit agencies across Europe and North America:
+
+| PR | What | Status |
+|---|---|---|
+| [#8302](https://github.com/opentripplanner/OpenTripPlanner/pull/8302) | Reject GTFS-RT `NEW` trips with an unknown route and no MFDZ agency id | ✅ Merged |
+| [#8290](https://github.com/opentripplanner/OpenTripPlanner/pull/8290) | Fix GBFS v3 `last_updated` timestamp conversion | ✅ Merged |
+| [#8346](https://github.com/opentripplanner/OpenTripPlanner/pull/8346) | Map rental URIs and available-until for GBFS v3 free-floating vehicles | ✅ Merged |
+| [#8318](https://github.com/opentripplanner/OpenTripPlanner/pull/8318) | Keep road-class bicycle safety on German roundabouts | 🔄 Open |
+
+---
+
 ## 💼 Experience
 
 | Role | Company | When | Stack | Highlights |
@@ -139,8 +153,8 @@ sequenceDiagram
 ## 📊 GitHub stats
 
 <p align="center">
-  <img alt="GitHub stats" height="170" src="https://github-readme-stats.vercel.app/api?username=swamil-5504&show_icons=true&hide_border=true&bg_color=121413&title_color=c6f432&icon_color=c6f432&text_color=e9ece8&rank_icon=github&include_all_commits=true&count_private=true" />
-  <img alt="Top languages" height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=swamil-5504&layout=donut-vertical&hide_border=true&bg_color=121413&title_color=c6f432&text_color=e9ece8" />
+  <img alt="GitHub stats" height="170" src="./profile/stats.svg" />
+  <img alt="Top languages" height="170" src="./profile/top-langs.svg" />
 </p>
 
 <p align="center">

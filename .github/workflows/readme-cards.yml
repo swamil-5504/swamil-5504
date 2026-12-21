@@ -1,0 +1,62 @@
+name: Update README cards
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths: [".github/workflows/readme-cards.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme-cards
+  cancel-in-progress: true
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    env:
+      # Optional: add a PAT (scopes: repo, read:user) as STATS_TOKEN to count private work.
+      STATS_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
+      THEME: hide_border=true&bg_color=121413&title_color=c6f432&icon_color=c6f432&text_color=e9ece8
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stats card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=swamil-5504&show_icons=true&rank_icon=github&count_private=true&${{ env.THEME }}
+          path: profile/stats.svg
+          token: ${{ env.STATS_TOKEN }}
+          fail_on_error: true
+
+      - name: Top languages card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=swamil-5504&layout=donut-vertical&langs_count=6&${{ env.THEME }}
+          path: profile/top-langs.svg
+          token: ${{ env.STATS_TOKEN }}
+          fail_on_error: true
+
+      - name: BLACKBOX pin card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=swamil-5504&repo=BLACKBOX&show_owner=false&${{ env.THEME }}
+          path: profile/pin-blackbox.svg
+          token: ${{ env.STATS_TOKEN }}
+          fail_on_error: true
+
+      - name: Commit cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/*.svg
+          git diff --cached --quiet && exit 0
+          git commit -m "Update README cards"
+          git push
