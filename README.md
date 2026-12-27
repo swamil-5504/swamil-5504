@@ -22,6 +22,8 @@ I'm a backend engineer who likes understanding systems from the inside out. I bu
 ## ⚡ Currently
 
 - ✅ Shipped **[BLACKBOX](https://github.com/swamil-5504/BLACKBOX)**, a Kafka-inspired, **replicated** message broker in plain Java: segmented logs, leader/follower replication with ISR and high watermark, automatic leader election and failover, idempotent producers, consumer groups, and a React console
+- ⚽ Building **[Football Director](https://github.com/swamil-5504/football-director)**, a football management simulator with its own event-by-event match engine, in Java 25, Spring Boot and React
+- 👕 Building **[StyleMe](https://github.com/swamil-5504/StyleMe)**, a digital wardrobe app that recommends outfits only from clothes you own
 - 🚌 Contributing to **[OpenTripPlanner](https://github.com/opentripplanner/OpenTripPlanner)**: GTFS-Realtime and GBFS v3 fixes merged upstream
 - 🧭 Next on BLACKBOX: a Raft-based controller, partition reassignment and TLS
 - 🎓 M.Sc. Informatik (Complex and Intelligent Software Systems) at the **University of Siegen**
@@ -107,6 +109,15 @@ sequenceDiagram
     K-->>F: UPDATE_METADATA
     C->>F: retry on new leader (idempotent, no duplicates)
 ```
+
+---
+
+## 🛠️ More projects
+
+| Project | What it is | Stack |
+|---|---|---|
+| **[Football Director](https://github.com/swamil-5504/football-director)** | Football management simulator that runs on your own PC: 408 real clubs in 24 divisions, a match engine where tactics decide games through what players do on the pitch, transfers, scouting, training, youth academies and European competitions | Java 25, Spring Boot, PostgreSQL, React, TypeScript |
+| **[StyleMe](https://github.com/swamil-5504/StyleMe)** | Digital wardrobe and personal stylist: photo background removal, automatic colour and category detection, and outfit suggestions with explained scores | Expo / React Native, TypeScript, Python |
 
 ---
 
