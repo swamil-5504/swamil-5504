@@ -116,8 +116,14 @@ sequenceDiagram
 
 | Project | What it is | Stack |
 |---|---|---|
-| **[Football Director](https://github.com/swamil-5504/football-director)** | Football management simulator that runs on your own PC: 408 real clubs in 24 divisions, a match engine where tactics decide games through what players do on the pitch, transfers, scouting, training, youth academies and European competitions | Java 25, Spring Boot, PostgreSQL, React, TypeScript |
+| **[Football Director](https://github.com/swamil-5504/football-director)** | Football management simulator that runs on your own PC: 408 real clubs in 24 divisions, a match engine where tactics decide games through what players do on the pitch, transfers, scouting, training, youth academies, European competitions, a board that sacks failing managers, and a trophy cabinet | Java 25, Spring Boot, PostgreSQL, React, TypeScript |
 | **[StyleMe](https://github.com/swamil-5504/StyleMe)** | Digital wardrobe and personal stylist: photo background removal, automatic colour and category detection, and outfit suggestions with explained scores | Expo / React Native, TypeScript, Python |
+
+<p align="center">
+  <a href="https://github.com/swamil-5504/football-director">
+    <img alt="Football Director: a live match with commentary and momentum" src="https://raw.githubusercontent.com/swamil-5504/football-director/main/docs/screenshots/live-match.png" width="100%" />
+  </a>
+</p>
 
 ---
 
